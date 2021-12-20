@@ -54,3 +54,6 @@ To enable mtls termination on the proxy server the following command line switch
 ```
 sdfsproxy -listen-port localhost:16442 -pf-config pfconfig.json -s -server-mtls -server-mtls-cert out/tls_key.crt  -server-mtls-key out/tls_key.key -server-root-ca out/signer_key.crt
 ```
+
+Todo:
+1. Add ability to dynamically create and remove volumes
