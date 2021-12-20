@@ -2,8 +2,9 @@
 The Portforwarder functionality enables the SDFS proxy to redirect to multiple backend sdfs volumes. This will allow for one externally open tcp port on an sdfs server and multiple backend sdfs volumes behind it.
 
 # Quickstart
-go run sdfsproxy -listen-port localhost:16442 -pf-config pfconfig.json -s
-
+```
+sdfsproxy -listen-port localhost:16442 -pf-config pfconfig.json -s
+```
 # Config
 To enable this feature pf-config command line parameter must be populated with a config. Below is a sample config
 ```
@@ -40,3 +41,16 @@ Forward Instance Syntax
 |mtls-cert| none | required if mtls set to true | the local path to the client cert required for mutual tls|
 |dedupe| false | false | if set to true, enables deduplication within the proxy for forwarded connections|
 
+# Enabling Server Side MTLS
+To enable mtls termination on the proxy server the following command line switches must be set:
+|name |description|
+|------|----------|
+|server-mtls|Use MTLS for listening port. This will use the certs located in $HOME/.sdfs/keys/[server.crt,server.key,server.crt] unless otherwise specified|
+|server-root-ca | The path the CA cert used to sign the MTLS Cert. This defaults to $HOME/.sdfs/keys/ca.crt|
+|server-mtls-key|The path the private key used for mutual TLS. This defaults to $HOME/.sdfs/keys/server.key|
+|server-mtls-cert|The path the server cert used for mutual TLS. This defaults to $HOME/.sdfs/keys/server.crt|
+
+## Example command line for mutual TLS
+```
+sdfsproxy -listen-port localhost:16442 -pf-config pfconfig.json -s -server-mtls -server-mtls-cert out/tls_key.crt  -server-mtls-key out/tls_key.key -server-root-ca out/signer_key.crt
+```
