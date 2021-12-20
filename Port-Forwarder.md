@@ -57,3 +57,4 @@ sdfsproxy -listen-port localhost:16442 -pf-config pfconfig.json -s -server-mtls 
 
 Todo:
 1. Add ability to dynamically create and remove volumes
+2. Test windows version
